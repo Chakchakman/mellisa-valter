@@ -1,0 +1,305 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Меллиса Вальтер</title><style>
+:root{color-scheme:dark;--paper:#f2e2d0;--muted:#dabfba;--edge:#794451;--panel:#321822}
+*{box-sizing:border-box}body{margin:0;color:var(--paper);background:#270f19;font:18px/1.58 Georgia,serif}
+.shell{max-width:1000px;margin:auto;background:var(--panel);min-height:100vh}
+header{padding:clamp(20px,4vw,46px) 6% 22px;background:linear-gradient(110deg,#571d30,#331523);border-bottom:1px solid var(--edge)}
+h1,h2,h3{font-weight:normal;line-height:1.1;margin:0}h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.045em}h2{font-size:clamp(34px,5vw,54px);margin:0 0 24px}h3{font-size:clamp(23px,3vw,31px);color:#f4c6be;margin:1.1em 0 .5em}p{margin:.65em 0 1em}
+.switch{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:#371320}nav label{cursor:pointer;text-align:center;padding:12px 2px;border-bottom:2px solid var(--edge);font:500 clamp(12px,2.4vw,16px)/1.4 system-ui,sans-serif}
+main>section{display:none;padding:clamp(20px,4vw,42px) 6%}figure{margin:0}img{display:block;width:100%;height:auto}.home-img{margin:0 -6.82% 24px}.home-img img{max-height:480px;object-fit:cover;object-position:center 34%}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px;margin:24px 0}dl div{border-top:1px solid var(--edge);padding-top:9px}dt{font:13px/1.4 system-ui,sans-serif;color:var(--muted)}dd{font-size:23px;margin:2px 0 0}.copy,#nature .prose{max-width:65ch;margin:auto}.split{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(20px,4vw,42px);align-items:center}.split+.split{margin-top:32px;border-top:1px solid var(--edge);padding-top:28px}.split h3{margin-top:0}
+.scene{margin:0 auto 36px}.scene figure{max-width:760px;margin:auto}.scene img{aspect-ratio:2.75;object-fit:cover;object-position:50% 43%}.scene:nth-of-type(2) img{aspect-ratio:2;object-position:center 62%}.blood{position:relative;display:block;height:7px;margin:-1px auto 28px;max-width:760px;background:linear-gradient(#702132,#4c0c1b);border-radius:0 0 48% 15%}.blood::before,.blood::after{content:"";position:absolute;top:3px;left:13%;width:9px;height:24px;border-radius:25% 35% 55% 65%;background:linear-gradient(90deg,#4f0d1c,#8d3543,#550f22);transform-origin:top;animation:drip 1.4s ease-out both}.blood::after{left:16%;width:5px;height:12px}@keyframes drip{from{transform:scaleY(.16)}to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.blood::before,.blood::after{animation:none}}
+@media(max-width:620px){body{font-size:17px}.split{display:flex;flex-direction:column;align-items:stretch;gap:16px}.split figure{order:-1}dl{grid-template-columns:1fr 1fr}.scene img,.scene:nth-of-type(2) img,.home-img img{aspect-ratio:auto;max-height:none}.scene{margin-bottom:24px}}
+#select-home:checked ~ main #home {display:block} #select-home:checked ~ nav label[for="select-home"] {background:#793142;color:#fff4e4;border-color:#d39298} #select-home:focus-visible ~ nav label[for="select-home"] {outline:2px solid #ffe4be;outline-offset:-4px}
+#select-look:checked ~ main #look {display:block} #select-look:checked ~ nav label[for="select-look"] {background:#793142;color:#fff4e4;border-color:#d39298} #select-look:focus-visible ~ nav label[for="select-look"] {outline:2px solid #ffe4be;outline-offset:-4px}
+#select-story:checked ~ main #story {display:block} #select-story:checked ~ nav label[for="select-story"] {background:#793142;color:#fff4e4;border-color:#d39298} #select-story:focus-visible ~ nav label[for="select-story"] {outline:2px solid #ffe4be;outline-offset:-4px}
+#select-nature:checked ~ main #nature {display:block} #select-nature:checked ~ nav label[for="select-nature"] {background:#793142;color:#fff4e4;border-color:#d39298} #select-nature:focus-visible ~ nav label[for="select-nature"] {outline:2px solid #ffe4be;outline-offset:-4px}@font-face{font-family:'Dossier Display';src:url(assets/display.woff) format('woff');font-weight:700;font-display:swap}
+/* The full-height colour field follows the active section's natural height,
+   so it also works when the surrounding forum supplies all of the scrolling. */
+body { background: #261025; }
+.shell {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(158deg, #361b39 0%, #421c36 22%, #641d38 52%, #59182e 72%, #37131f 100%);
+}
+header {
+  background: linear-gradient(105deg, #24112688, transparent 80%);
+  border-top: 3px double #bc838b;
+  border-bottom: 3px double #92636d;
+}
+h1, h2, h3 {
+  font-family: 'Dossier Display', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.027em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(38px, 7.7vw, 80px); line-height: 1.12; }
+h1::first-letter { font-size: 1.17em; color: #ffdccb; }
+h2 { font-size: clamp(31px, 5vw, 54px); }
+h3 { font-size: clamp(22px, 3vw, 30px); }
+nav label { font-family: 'Dossier Display', Georgia, serif; font-weight: 700; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .shell::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(110deg, #511c42, #7a223b 58%, #45162c);
+      animation: wine-light 1s linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes wine-light {
+      0% { opacity: 0; }
+      48% { opacity: .64; }
+      100% { opacity: .05; }
+    }
+  }
+}
+
+/* Shared inks sampled from the six prints. The same surface shows through the
+   transparent perimeter of each plate, including while the gradient moves. */
+:root {
+  --ink: #1b1112;
+  --wine: #431322;
+  --ruby: #781f34;
+  --paper: #f0d8bc;
+  --muted: #dbb7a2;
+  --edge: #70404a;
+}
+html,body { background: var(--ink); }
+.shell {
+  background: linear-gradient(157deg,#251014 0%,var(--wine) 23%,#601b30 52%,#431322 74%,#2b1619 100%);
+}
+.shell::after {
+  content:""; pointer-events:none; position:absolute; inset:0; z-index:-1;
+  background-image:url(assets/grain.png); opacity:.105;
+}
+@supports (animation-timeline:scroll()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .shell::before { background:linear-gradient(115deg,#350e18,#781f34 59%,#431322); }
+  }
+}
+header { background:linear-gradient(105deg,#1b111280,transparent 80%);border-color:#78474e; }
+h1::first-letter,h2 { color:#f8e0be; }
+h3 { color:#f2c9ac; }
+nav { background:#281419; }
+nav label { border-color:#602b39; }
+#select-home:checked ~ nav label[for="select-home"],
+#select-look:checked ~ nav label[for="select-look"],
+#select-story:checked ~ nav label[for="select-story"],
+#select-nature:checked ~ nav label[for="select-nature"] { background:#781f34;color:#f8e0be;border-color:#ce9566; }
+main>section { padding:clamp(20px,4vw,44px) 5%; }
+main figure {
+  --edge-x:8%; --edge-y:10%;
+  --fade-x:linear-gradient(to right,transparent,rgba(0,0,0,.12) calc(var(--edge-x)*.23),rgba(0,0,0,.84) calc(var(--edge-x)*.75),black var(--edge-x),black calc(100% - var(--edge-x)),rgba(0,0,0,.84) calc(100% - var(--edge-x)*.75),rgba(0,0,0,.12) calc(100% - var(--edge-x)*.23),transparent);
+  --fade-y:linear-gradient(to bottom,transparent,rgba(0,0,0,.38) calc(var(--edge-y)*.40),black var(--edge-y),black calc(100% - var(--edge-y)),rgba(0,0,0,.38) calc(100% - var(--edge-y)*.40),transparent);
+  -webkit-mask-image:var(--fade-x),var(--fade-y); -webkit-mask-composite:source-in;
+  mask-image:var(--fade-x),var(--fade-y); mask-composite:intersect;
+}
+main figure img,.scene img,.scene:nth-of-type(2) img,.home-img img {
+  width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;
+}
+.home-img { margin:-12px -5.5556% 8px; --edge-x:5%; --edge-y:9%; }
+#home>p,#home>dl { max-width:72ch;margin-inline:auto; }
+.split { grid-template-columns:1.13fr 1fr; gap:clamp(18px,2.5vw,34px); }
+.split+.split { grid-template-columns:1fr 1.13fr; border:0; padding-top:18px; }
+.scene {
+  position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  grid-template-areas:"art words";align-items:center;gap:clamp(16px,3vw,34px);
+  margin:0 0 clamp(36px,6vw,64px);
+}
+.scene:nth-of-type(2) { grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"words art"; }
+.scene figure { grid-area:art; width:100%; margin:0;align-self:center; }
+.scene .copy { grid-area:words; margin:0; }
+.scene .copy h3 { margin-top:0; }
+.scene .copy p:last-child { margin-bottom:0; }
+.scene .blood { grid-area:art; display:block;align-self:end; width:34%;margin:0 7% 0 auto;height:3px;
+  background:linear-gradient(90deg,transparent,#611125 13%,#942338 45%,transparent); }
+.scene:last-child { margin-bottom:12px; }
+@media(max-width:760px) {
+  .scene,.scene:nth-of-type(2) { display:block;margin-bottom:38px; }
+  .scene figure { margin:0 auto 12px; }
+  .scene .blood { margin:-14px 8% 26px auto; }
+  .split,.split+.split { display:flex;flex-direction:column;gap:12px; }
+  .split figure { order:-1;width:100%; }
+  main figure { --edge-x:5%;--edge-y:7%; }
+}
+
+#nature .prose { max-width: none; }
+#nature .prose > p, #nature .prose > h3 { max-width: 65ch; margin-inline: auto; }
+#nature .prose > h3 { max-width: none; }
+.trust { margin-top: clamp(24px,4vw,46px); display:grid; grid-template-columns:minmax(0, 0.86fr) minmax(0, 1.14fr); gap:clamp(16px,3vw,34px);align-items:center; }
+.trust figure { margin:0; }
+.trust h3 {margin-top:0;}
+@media(max-width:620px) {
+  .trust { display:flow-root; }
+  .trust figure { float:left; width:42%; margin:0 12px 6px 0; }
+}
+
+#select-nature:checked ~ main #nature {display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:clamp(16px,3vw,38px);align-items:stretch;}
+#nature .prose {min-width:0;margin:0;}
+#nature>figure {position:relative;align-self:stretch;min-height:0;margin:0;--edge-x:3%;--edge-y:4%;}
+#nature>figure img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% center;}
+#story .scene:nth-of-type(2) figure img {-webkit-mask:var(--original-cutout) center / 100% 100% no-repeat;mask:var(--original-cutout) center / 100% 100% no-repeat;}
+@media(max-width:600px){
+ #select-nature:checked ~ main #nature {grid-template-columns:minmax(0,1fr) 32%;gap:10px;}
+ #nature>figure {overflow:visible;mask:none;-webkit-mask:none;}
+ #nature>figure img {position:sticky;top:12px;height:auto;object-fit:contain;}
+}
+#story {--original-cutout:url(assets/dawn-mask.webp)}</style><!-- Embedded font license
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Noto
+Upstream-Contact: https://github.com/googlei18n/noto-fonts/issues
+ http://groups.google.com/group/noto-font
+Source: https://github.com/googlei18n/noto-fonts
+
+Files: *
+Copyright:
+  2010,2012-2020, Google Inc.
+  2015-2020, Google LLC.
+License-Grant:
+ This Font Software is licensed under the SIL Open Font License,
+ Version 1.1.
+License: OFL-1.1
+
+Files:
+ debian/*
+Copyright:
+  2013-2020, Jonas Smedegaard <dr@jones.dk>
+  2020, Purism, SPC
+  2013, Vasudev Kamath <kamathvasudev@gmail.com>
+License-Grant:
+ This program is free software;
+ you can redistribute it and/or modify it
+ under the terms of the GNU General Public License
+ as published by the Free Software Foundation;
+ either version 3, or (at your option) any later version.
+License: GPL-3+
+
+Files:
+ debian/NotoMono/NotoMono-Regular.ttf
+Copyright:
+  2007, Google Inc.
+License-Grant:
+ This Font Software is licensed under the SIL Open Font License,
+ Version 1.1.
+License: OFL-1.1
+
+License: OFL-1.1
+ PREAMBLE
+ .
+ The goals of the Open Font License (OFL) are to stimulate
+ worldwide development of collaborative font projects,
+ to support the font creation efforts
+ of academic and linguistic communities,
+ and to provide a free and open framework
+ in which fonts may be shared and improved
+ in partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied,
+ modified and redistributed freely
+ as long as they are not sold by themselves.
+ The fonts, including any derivative works,
+ can be bundled, embedded,
+ redistributed and/or sold with any software
+ provided that any reserved names are not used
+ by derivative works.
+ The fonts and derivatives, however,
+ cannot be released under any other type of license.
+ The requirement for fonts to remain under this license
+ does not apply to any document
+ created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ .
+ "Font Software" refers to the set of files
+ released by the Copyright Holder(s) under this license
+ and clearly marked as such.
+ This may include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such
+ after the copyright statement(s).
+ .
+ "Original Version" refers to the collection
+ of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative
+ made by adding to, deleting, or substituting —
+ in part or in whole —
+ any of the components of the Original Version,
+ by changing formats
+ or by porting the Font Software to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer,
+ technical writer or other person
+ who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge,
+ to any person obtaining a copy of the Font Software,
+ to use, study, copy, merge, embed, modify, redistribute,
+ and sell modified and unmodified copies of the Font Software,
+ subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components,
+ in Original or Modified Versions,
+ may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software
+ may be bundled, redistributed and/or sold with any software,
+ provided that each copy contains the above copyright notice
+ and this license.
+ These can be included either as stand-alone text files,
+ human-readable headers or in the appropriate
+ machine-readable metadata fields within text or binary files
+ as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use
+ the Reserved Font Name(s)
+ unless explicit written permission is granted
+ by the corresponding Copyright Holder.
+ This restriction only applies to the primary font name
+ as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s)
+ or the Author(s) of the Font Software
+ shall not be used to promote,
+ endorse or advertise any Modified Version,
+ except to acknowledge the contribution(s)
+ of the Copyright Holder(s) and the Author(s)
+ or with their explicit written permission.
+ .
+ 5) The Font Software,
+ modified or unmodified, in part or in whole,
+ must be distributed entirely under this license,
+ and must not be distributed under any other license.
+ The requirement for fonts to remain under this license
+ does not apply to any document
+ created using the Font Software.
+ .
+ TERMINATION
+ .
+ This license becomes null and void
+ if any of the above conditions are not met.
+ .
+ DISCLAIMER
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS",
+ WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+ INCLUDING BUT NOT LIMITED TO
+ ANY WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.
+ IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE
+ FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT,
+ INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ ARISING FROM, OUT OF THE USE OR INABILITY TO USE
+ THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+License: GPL-3+
+License-Reference: /usr/share/common-licenses/GPL-3
+
+-->
+</head><body><div class="shell"><header><h1>Меллиса Вальтер</h1></header><input class="switch" type="radio" name="page" id="select-home" aria-controls="home" checked><input class="switch" type="radio" name="page" id="select-look" aria-controls="look" ><input class="switch" type="radio" name="page" id="select-story" aria-controls="story" ><input class="switch" type="radio" name="page" id="select-nature" aria-controls="nature" ><nav aria-label="Разделы анкеты"><label for="select-home">Главная</label><label for="select-look">Внешность</label><label for="select-story">Биография</label><label for="select-nature">Характер</label></nav><main><section id="home" aria-label="Главная"><figure class="home-img"><img src="assets/cover.webp" alt="Меллиса поправляет манжету рубашки"></figure><p>Бывшая канцелярская служащая из Грима. Уже пять лет Меллиса собирает заметки о вампиризме в надежде найти лекарство. В Квестпост её привела газетная вырезка о гильдии авантюристов.</p><dl><div><dt>Возраст</dt><dd>32 года</dd></div><div><dt>Рост</dt><dd>174 см</dd></div><div><dt>Вес</dt><dd>54 кг</dd></div><div><dt>Раса</dt><dd>Вампир</dd></div><div><dt>Происхождение</dt><dd>Грим</dd></div><div><dt>Находится</dt><dd>Квестпост</dd></div></dl></section><section id="look"><h2>Внешность</h2><div class="split"><figure><img src="assets/portrait.webp" alt="Портрет Меллисы Вальтер"></figure><div><h3>Черты лица</h3><p>У Меллисы бледное, словно выточенное из мрамора лицо с резко очерченными скулами. Чёрное каре слегка растрёпано. Стоит ей наклонить голову, и несколько прядей падают на лоб.</p><p>Под глазами цвета тёмного янтаря залегли глубокие тени. Из-под полуприкрытых век она смотрит устало, с едва заметной насмешкой. Уголок губ, тронутых тёмно-вишнёвой помадой, чуть приподнят. Трудно угадать, флиртует она или уже разгадала собеседника.</p></div></div><div class="split"><div><h3>Манера одеваться</h3><p>Белоснежная рубашка расстёгнута у ворота. Свободные чёрные брюки с высокой талией перехвачены широким кожаным ремнём. На ногах — чёрные лоферы. Иногда Меллиса накидывает на плечи строгий пиджак.</p><p>В этом почти мужском костюме есть усталая элегантность героини нуарного романа. Всё сидит безукоризненно, и всё же кажется, что Меллиса носит эту одежду как броню.</p></div><figure><img src="assets/raven.webp" alt="Меллиса и ворон на подоконнике"></figure></div></section><section id="story"><h2>Биография</h2><article class="scene"><figure><img loading="lazy" src="assets/office.webp" alt="Меллиса за конторской книгой в Гриме"></figure><div class="copy"><h3>Дом в Гриме</h3><p>Меллиса выросла в Гриме. Отец работал в кузнице, мать стояла за прилавком. Семья жила скромно, но нужды не знала. Лет в тринадцать Меллиса начала учиться чтению, арифметике и истории. Среди сверстников ей хотелось быть заметнее, но всякий раз она стеснялась заговорить первой.</p><p>После учёбы Меллиса подменяла мать за прилавком, пока искала место в канцелярии. Получив его, проработала там много лет.</p></div></article><article class="scene"><figure><img loading="lazy" src="assets/dawn.webp" alt="Меллиса смотрит в лужу. В воде видны лишь блики рассвета."></figure><i class="blood" aria-hidden="true"></i><div class="copy"><h3>У самого выхода из переулка</h3><p>Однажды вечером Меллиса возвращалась с работы мимо базара. Кто-то втянул её в тёмный переулок. Одна рука зажала ей рот, другая удерживала так крепко, что она не могла вырваться. Потом клыки впились ей в шею.</p><p>Меллиса очнулась перед рассветом на сырой земле. Платье было в грязи, шея ныла. Она попыталась подняться, но сил не хватило. Её сердце больше не билось.</p><p>Первым желанием было бежать домой. У выхода из переулка она остановилась и склонилась над лужей. В воде дрожал рассвет. Её лица там не было. Что, если родители отвернутся от неё? А если она сама причинит им вред? В то утро Меллиса так и не вернулась домой.</p></div></article><article class="scene"><figure><img loading="lazy" src="assets/clipping.webp" alt="Меллиса читает газетную вырезку при свече"></figure><div class="copy"><h3>Пять лет поисков</h3><p>Следующие пять лет Меллиса провела в Гриме. Чтобы утолить жажду, она пила кровь животных, а порой и нищих. Перед каждой такой трапезой её передёргивало от отвращения.</p><p>Она собирала заметки и газетные вырезки о вампиризме, надеясь найти лекарство. Однажды ей попалась статья о большой гильдии авантюристов в Квестпосте. Может быть, там кто-нибудь знал больше. С этой надеждой Меллиса отправилась в Квестпост.</p></div></article></section><section id="nature"><div class="prose"><h2>Характер</h2><h3>Привычка слушать</h3><p>Меллиса редко повышает голос. В компании она обычно слушает других и держит свои мысли при себе. В детстве её огорчала собственная робость. После обращения у молчания появилась ещё одна причина — чем меньше она о себе рассказывает, тем меньше вопросов ей задают.</p><h3>Работа, которую она умеет делать</h3><p>За прилавком матери и в канцелярии Меллиса привыкла к рутине. Она берётся за повседневные обязанности без лишних слов и доводит дело до конца. С тем же терпением она уже пять лет перебирает заметки о вампиризме.</p><h3>Страх перед жаждой</h3><p>Меллисе отвратительны и кровь, и то, как приходится её добывать. Она помнит о людях, за чей счёт утоляла голод, и не ищет себе оправданий. Больше всего её пугает мысль, что однажды она сможет к этому привыкнуть.</p><h3>Цена доверия</h3><p>После нападения Меллиса с трудом подпускает людей близко. Она боится разоблачения и новой потери. Особенно тяжело думать о родителях: ей хочется быть рядом, но она помнит, почему побоялась переступить их порог.</p><p>Даже в Квестпосте она сомневается, стоит ли вступать в гильдию. Всё же желание снова стать человеком сильнее страха. За пять лет Меллиса так и не нашла лекарства и всё ещё готова искать дальше.</p></div><figure><img loading="lazy" width="850" height="1062" src="assets/thirst.webp" alt="Меллиса скалит клыки и вцепляется в край стола, сдерживая жажду"></figure></section></main></div></body></html>
